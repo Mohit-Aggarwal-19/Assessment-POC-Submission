@@ -1,0 +1,19 @@
+<h2>Add New Task</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="p-3">
+  <div class="mb-3">
+    <label>Title</label>
+    <input formControlName="title" class="form-control" placeholder="Enter task title">
+  </div>
+  <div class="mb-3">
+    <label>Description</label>
+    <textarea formControlName="description" class="form-control"></textarea>
+  </div>
+  <div class="mb-3">
+    <label>Country</label>
+    <select formControlName="country" class="form-select">
+        
+      <option *ngFor="let country of countries" [value]="country">{{country}}</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-success" [disabled]="form.invalid">Save</button>
+</form>
